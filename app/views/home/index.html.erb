@@ -1,0 +1,68 @@
+<nav class="bg-white shadow-sm">
+  <div class="container mx-auto px-4 py-3">
+    <div class="flex justify-between items-center">
+      <div class="text-xl font-bold text-indigo-600">ḥst</div>
+      <div class="space-x-4">
+        <%= link_to 'Sign In', new_user_session_path, class: 'text-gray-600 hover:text-indigo-600' %>
+        <%= link_to 'Sign Up', new_user_registration_path, class: 'px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700' %>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="bg-gradient-to-r from-indigo-500 to-purple-600">
+  <div class="container mx-auto px-4 py-16">
+    <div class="flex flex-col md:flex-row items-center justify-between">
+      <div class="md:w-1/2 text-white mb-8 md:mb-0">
+        <h1 class="text-4xl md:text-5xl font-bold mb-6">Test Your Music Knowledge</h1>
+        <p class="text-xl mb-8">Challenge yourself with our lyric-based music quiz game. Perfect for music enthusiasts who love to show off their song knowledge!</p>
+        <%= link_to 'Start Playing', '#', class: 'px-8 py-3 bg-white text-indigo-600 rounded-lg font-semibold hover:bg-gray-100 inline-block' %>
+      </div>
+      <div class="md:w-1/2 flex justify-center">
+        <div class="w-full max-w-md bg-white rounded-lg shadow-xl p-6">
+          <div class="text-center mb-6">
+            <h3 class="text-2xl font-bold text-gray-800">Featured Game Mode</h3>
+            <p class="text-gray-600">Complete the Lyrics</p>
+          </div>
+          <div class="bg-gray-100 rounded-lg p-4 mb-4">
+            <p class="text-gray-700 italic">"And I would walk 500 miles..."</p>
+          </div>
+          <div class="space-y-2">
+            <button class="w-full py-2 px-4 bg-gray-200 text-gray-700 rounded hover:bg-gray-300">And I would walk 500 more</button>
+            <button class="w-full py-2 px-4 bg-gray-200 text-gray-700 rounded hover:bg-gray-300">Just to be the man who walks</button>
+            <button class="w-full py-2 px-4 bg-gray-200 text-gray-700 rounded hover:bg-gray-300">To find my way back home</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="bg-gray-50 py-16">
+  <div class="container mx-auto px-4">
+    <h2 class="text-3xl font-bold text-center text-gray-800 mb-12">How It Works</h2>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <div class="text-indigo-600 text-4xl mb-4">1</div>
+          <h3 class="text-xl font-semibold mb-2">Choose Your Genre</h3>
+          <p class="text-gray-600">Select from various music genres and difficulty levels</p>
+        </div>
+      </div>
+      <div class="text-center">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <div class="text-indigo-600 text-4xl mb-4">2</div>
+          <h3 class="text-xl font-semibold mb-2">Complete the Lyrics</h3>
+          <p class="text-gray-600">Test your knowledge by completing song lyrics</p>
+        </div>
+      </div>
+      <div class="text-center">
+        <div class="bg-white rounded-lg shadow-lg p-6">
+          <div class="text-indigo-600 text-4xl mb-4">3</div>
+          <h3 class="text-xl font-semibold mb-2">Score Points</h3>
+          <p class="text-gray-600">Earn points and compete with other music lovers</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
