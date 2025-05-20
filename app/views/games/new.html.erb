@@ -1,0 +1,40 @@
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-3xl font-bold text-gray-800 mb-6">Choose Game Mode</h1>
+
+  <%= turbo_frame_tag "game_selection" do %>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- Solo Mode -->
+      <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+        <h2 class="text-xl font-semibold text-gray-700 mb-4">Solo Mode</h2>
+        <p class="text-gray-600 mb-4">Practice your music knowledge at your own pace</p>
+        <%= button_to 'Start Solo Game',
+            games_path(mode: :solo_mode),
+            class: 'w-full px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700',
+            data: { turbo_frame: '_top' },
+            method: :post %>
+      </div>
+
+      <!-- Versus Random -->
+      <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+        <h2 class="text-xl font-semibold text-gray-700 mb-4">Versus Random</h2>
+        <p class="text-gray-600 mb-4">Challenge a random player and test your skills</p>
+        <%= button_to 'Join Random Match',
+            games_path(mode: :versus_random_mode),
+            class: 'w-full px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700',
+            data: { turbo_frame: '_top' },
+            method: :post %>
+      </div>
+
+      <!-- Custom Game -->
+      <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
+        <h2 class="text-xl font-semibold text-gray-700 mb-4">Custom Game</h2>
+        <p class="text-gray-600 mb-4">Create a custom game and invite your friends</p>
+        <%= button_to 'Create Custom Game',
+            games_path(mode: :versus_custom_mode),
+            class: 'w-full px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700',
+            data: { turbo_frame: '_top' },
+            method: :post %>
+      </div>
+    </div>
+  <% end %>
+</div>

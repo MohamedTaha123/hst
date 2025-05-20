@@ -10,7 +10,46 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_20_133408) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_20_144412) do
+  create_table "answers", force: :cascade do |t|
+    t.integer "question_id", null: false
+    t.integer "game_player_id", null: false
+    t.integer "selected_index"
+    t.boolean "correct"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["game_player_id"], name: "index_answers_on_game_player_id"
+    t.index ["question_id"], name: "index_answers_on_question_id"
+  end
+
+  create_table "game_players", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "game_id", null: false
+    t.integer "score", default: 0
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["game_id"], name: "index_game_players_on_game_id"
+    t.index ["user_id"], name: "index_game_players_on_user_id"
+  end
+
+  create_table "games", force: :cascade do |t|
+    t.integer "mode", default: 0
+    t.integer "status", default: 0
+    t.integer "current_question"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "questions", force: :cascade do |t|
+    t.integer "game_id", null: false
+    t.string "lyric_snippet"
+    t.json "choices"
+    t.integer "correct_index"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["game_id"], name: "index_questions_on_game_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -22,4 +61,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_20_133408) do
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
+
+  add_foreign_key "answers", "game_players"
+  add_foreign_key "answers", "questions"
+  add_foreign_key "game_players", "games"
+  add_foreign_key "game_players", "users"
+  add_foreign_key "questions", "games"
 end
