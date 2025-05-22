@@ -1,50 +1,57 @@
-<div class="bg-white">
-  <div class="container mx-auto px-4 py-8">
-    <h1 class="text-3xl font-bold text-gray-800 mb-6">Welcome to Your Dashboard</h1>
+<div class="min-h-[90vh] bg-gradient-to-br from-[#121212] to-[#000000] flex flex-col items-center justify-center py-12 px-4">
+  <header class="mb-12 w-full text-center">
+    <h1 class="text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#1DB954] via-[#1ed760] to-[#2DE26D] mb-4 tracking-tight font-mono animate-pulse">
+      HEY, <%= current_user.name.split.first.upcase %>!
+    </h1>
+    <p class="text-2xl text-gray-300 font-light font-mono">YOUR MUSIC ADVENTURE AWAITS</p>
+  </header>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-      <!-- Game Statistics -->
-      <div class="bg-white rounded-lg shadow p-6">
-        <h2 class="text-xl font-semibold text-gray-700 mb-4">Your Statistics</h2>
-        <div class="space-y-3">
-          <div class="flex justify-between items-center">
-            <span class="text-gray-600">Games Played</span>
-            <span class="font-semibold"><%= current_user.game_players.count %></span>
-          </div>
-          <div class="flex justify-between items-center">
-            <span class="text-gray-600">Correct Answers</span>
-            <span class="font-semibold"><%= current_user.game_players.joins(:answers).where(answers: { correct: true }).count %></span>
-          </div>
+  <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-3 gap-8">
+    <%# Stats Card %>
+    <div class="bg-gradient-to-br from-[#1DB954]/10 to-[#1DB954]/30 rounded-2xl p-8 shadow-lg border border-[#1DB954]/20 hover:border-[#1DB954]/50 transition-all duration-300 group">
+      <div class="flex items-center mb-6">
+        <div class="w-14 h-14 bg-[#1DB954]/20 rounded-xl flex items-center justify-center mr-4 group-hover:rotate-12 transition-transform duration-300">
+          <span class="text-3xl">📊</span>
         </div>
+        <h2 class="text-2xl font-bold text-white font-mono">YOUR STATS</h2>
       </div>
+      <p class="text-gray-300 mb-6">Track your progress and achievements</p>
+      <button class="w-full py-3 px-6 bg-[#1DB954]/20 hover:bg-[#1DB954]/40 text-white font-bold rounded-lg transition-all duration-300 group-hover:scale-105">
+        VIEW STATS
+      </button>
+    </div>
 
-      <!-- Quick Actions -->
-      <div class="bg-white rounded-lg shadow p-6">
-        <h2 class="text-xl font-semibold text-gray-700 mb-4">Quick Actions</h2>
-        <div class="space-y-4">
-          <%= link_to 'Start Solo Game', new_game_path, class: 'block w-full text-center px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700', data: { turbo_frame: '_top' } %>
-          <%= link_to 'Join Random Match', new_game_path, class: 'block w-full text-center px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700', data: { turbo_frame: '_top' } %>
-          <%= link_to 'Create Custom Game', new_game_path, class: 'block w-full text-center px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700', data: { turbo_frame: '_top' } %>
+    <%# Games Card %>
+    <div class="bg-gradient-to-br from-[#9147FF]/10 to-[#9147FF]/30 rounded-2xl p-8 shadow-lg border border-[#9147FF]/20 hover:border-[#9147FF]/50 transition-all duration-300 group">
+      <div class="flex items-center mb-6">
+        <div class="w-14 h-14 bg-[#9147FF]/20 rounded-xl flex items-center justify-center mr-4 group-hover:rotate-12 transition-transform duration-300">
+          <span class="text-3xl">🎮</span>
         </div>
+        <h2 class="text-2xl font-bold text-white font-mono">GAME MODES</h2>
       </div>
+      <p class="text-gray-300 mb-6">Challenge yourself with different modes</p>
+      <button class="w-full py-3 px-6 bg-[#9147FF]/20 hover:bg-[#9147FF]/40 text-white font-bold rounded-lg transition-all duration-300 group-hover:scale-105">
+        PLAY NOW
+      </button>
+    </div>
 
-      <!-- Recent Games -->
-      <div class="bg-white rounded-lg shadow p-6">
-        <h2 class="text-xl font-semibold text-gray-700 mb-4">Recent Games</h2>
-        <div class="space-y-4">
-          <% current_user.game_players.includes(:game).order(created_at: :desc).limit(3).each do |game_player| %>
-            <div class="flex justify-between items-center p-3 bg-gray-50 rounded">
-              <div>
-                <p class="font-medium"><%= game_player.game.mode.titleize %></p>
-                <p class="text-sm text-gray-500"><%= time_ago_in_words(game_player.created_at) %> ago</p>
-              </div>
-              <span class="px-3 py-1 rounded-full text-sm <%= game_player.game.status_game_finished? ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
-                <%= game_player.game.status.titleize %>
-              </span>
-            </div>
-          <% end %>
+    <%# Tracks Card %>
+    <div id="tracks-section" class="bg-gradient-to-br from-[#FF4D4D]/10 to-[#FF4D4D]/30 rounded-2xl p-8 shadow-lg border border-[#FF4D4D]/20 hover:border-[#FF4D4D]/50 transition-all duration-300 group">
+      <div class="flex items-center mb-6">
+        <div class="w-14 h-14 bg-[#FF4D4D]/20 rounded-xl flex items-center justify-center mr-4 group-hover:rotate-12 transition-transform duration-300">
+          <span class="text-3xl">🎵</span>
         </div>
+        <h2 class="text-2xl font-bold text-white font-mono">YOUR TRACKS</h2>
       </div>
+      <p class="text-gray-300 mb-6">Check your Spotify Collection.</p>
+      <% if current_user.spotify_token.present? %>
+        <%= button_to 'View My Tracks', show_tracks_path, class: "w-full py-3 px-6 bg-[#FF4D4D]/20 hover:bg-[#FF4D4D]/40 text-white font-bold rounded-lg transition-all duration-300", method: :get %>
+      <% else %>
+        <button onclick="location.href='<%= user_spotify_omniauth_authorize_path %>#tracks-section'"
+                class="w-full py-3 px-6 bg-[#FF4D4D]/20 hover:bg-[#FF4D4D]/40 text-white font-bold rounded-lg transition-all duration-300">
+          CONNECT SPOTIFY
+        </button>
+      <% end %>
     </div>
   </div>
 </div>

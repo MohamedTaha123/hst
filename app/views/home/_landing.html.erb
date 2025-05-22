@@ -1,0 +1,14 @@
+<div class="bg-[#121212] min-h-screen">
+  <div class="container mx-auto px-4 py-16">
+    <div class="flex flex-col md:flex-row items-center justify-between">
+      <div class="md:w-1/2 text-white mb-8 md:mb-0">
+        <h1 class="text-6xl font-bold mb-6 bg-gradient-to-r from-[#1DB954] to-[#1ed760] text-transparent bg-clip-text">Level Up Your Music Game</h1>
+        <p class="text-xl mb-8 text-gray-300">Challenge yourself with our Spotify-powered music quiz. Turn your listening history into an epic gaming experience!</p>
+        <%= link_to 'Start Playing', '#', class: 'px-8 py-3 bg-[#1DB954] text-white rounded-full font-semibold hover:bg-[#1ed760] inline-block transition-all duration-300 transform hover:scale-105' %>
+      </div>
+      <%= render 'home/featured_game' %>
+    </div>
+  </div>
+</div>
+
+<%= render 'home/how_it_works' %>

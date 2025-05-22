@@ -1,0 +1,9 @@
+<div class="flex items-center gap-3">
+  <div class="relative group">
+    <%= image_tag current_user.image_url, height: 40, width: 40, class: "w-28 h-28 rounded-full ring-4 ring-white mb-4 object-cover shadow-lg" %>
+    <span class="absolute -bottom-2 -right-2 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></span>
+    <div class="absolute -bottom-12 right-0 w-max bg-gray-800 text-white text-sm py-1 px-2 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+      <%= current_user.name %>
+    </div>
+  </div>
+</div>

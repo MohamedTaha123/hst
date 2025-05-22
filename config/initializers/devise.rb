@@ -272,7 +272,29 @@ Devise.setup do |config|
   # Add a new OmniAuth provider. Check the wiki for more information on setting
   # up on your models and hooks.
   # config.omniauth :github, 'APP_ID', 'APP_SECRET', scope: 'user,public_repo'
-
+  config.omniauth :spotify,
+                  ENV['SPOTIFY_CLIENT_ID'],
+                  ENV['SPOTIFY_CLIENT_SECRET'],
+                  scope: %w( playlist-read-private
+                    playlist-read-collaborative
+                    playlist-modify-public
+                    playlist-modify-private
+                    user-read-private
+                    user-read-email
+                    user-library-modify
+                    user-library-read
+                    user-top-read
+                    user-read-recently-played
+                    ugc-image-upload
+                    user-read-currently-playing
+                    user-follow-read
+                    user-follow-modify
+                    user-read-playback-state
+                    user-modify-playback-state).join(' '),
+                  provider_ignores_state: true,
+                  authorize_params: {
+                    show_dialog: true
+                  }
   # ==> Warden configuration
   # If you want to use other strategies, that are not supported by Devise, or
   # change the failure app, you can configure them inside the config.warden block.

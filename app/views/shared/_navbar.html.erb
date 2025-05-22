@@ -1,0 +1,24 @@
+<nav class="bg-gray-900 border-b border-gray-800 shadow-md">
+  <div class="max-w-4xl mx-auto px-4 py-2 flex items-center justify-between">
+    <%= link_to root_path, class: "text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600 tracking-tight select-none" do %>
+      <span class="inline-block align-middle">ḥst</span>
+    <% end %>
+    <div>
+      <% if user_signed_in? %>
+        <div class="flex items-center gap-4">
+          <div class="flex items-center">
+            <%= image_tag current_user.image_url, height: 40, width: 40, class: "rounded-full h-10 w-10 object-cover mr-2" %>
+            <%= link_to edit_user_registration_path, class: "text-gray-400 hover:text-white" do %>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
+              </svg>
+            <% end %>
+          </div>
+          <%= render 'shared/sign_out_button', class: "ml-2" %>
+        </div>
+      <% else %>
+        <%= render 'shared/spotify_auth_button' %>
+      <% end %>
+    </div>
+  </div>
+</nav>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_20_144412) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_22_155401) do
   create_table "answers", force: :cascade do |t|
     t.integer "question_id", null: false
     t.integer "game_player_id", null: false
@@ -50,6 +50,27 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_20_144412) do
     t.index ["game_id"], name: "index_questions_on_game_id"
   end
 
+  create_table "user_tracks", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "spotify_id"
+    t.string "name"
+    t.string "artist"
+    t.string "album"
+    t.string "preview_url"
+    t.string "image_url"
+    t.string "spotify_url"
+    t.datetime "added_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.integer "duration_ms"
+    t.boolean "explicit"
+    t.string "isrc"
+    t.integer "track_number"
+    t.integer "popularity"
+    t.text "available_markets"
+    t.index ["user_id"], name: "index_user_tracks_on_user_id"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "email", default: "", null: false
     t.string "encrypted_password", default: "", null: false
@@ -58,6 +79,13 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_20_144412) do
     t.datetime "remember_created_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "provider", limit: 50, default: "", null: false
+    t.string "uid", limit: 50, default: "", null: false
+    t.string "name"
+    t.string "image_url"
+    t.string "spotify_token"
+    t.string "spotify_refresh_token"
+    t.text "spotify_hash"
     t.index ["email"], name: "index_users_on_email", unique: true
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
@@ -67,4 +95,5 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_20_144412) do
   add_foreign_key "game_players", "games"
   add_foreign_key "game_players", "users"
   add_foreign_key "questions", "games"
+  add_foreign_key "user_tracks", "users"
 end

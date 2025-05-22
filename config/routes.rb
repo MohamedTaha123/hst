@@ -1,6 +1,7 @@
 Rails.application.routes.draw do
   root "home#index"
-  devise_for :users
+  devise_for :users, controllers: { omniauth_callbacks: "users/omniauth_callbacks", }
+
 
   resources :games, only: [:new, :create, :show] do
     resources :questions, only: [] do
@@ -12,4 +13,7 @@ Rails.application.routes.draw do
 
   # Health check endpoint
   get "up" => "rails/health#show", as: :rails_health_check
+  get 'show_tracks', to: 'home#show_tracks'
 end
+
+

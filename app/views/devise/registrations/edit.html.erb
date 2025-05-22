@@ -1,0 +1,61 @@
+<div class="max-w-md mx-auto mt-10 p-6 rounded-lg">
+  <h2 class="text-2xl font-bold text-gray-200 mb-6">Edit Your Profile</h2>
+
+  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "space-y-6" }) do |f| %>
+    <%= render "devise/shared/error_messages", resource: resource %>
+
+    <div class="field">
+      <%= f.label :email, class: "block text-sm font-medium text-gray-300" %>
+      <%= f.email_field :email, autofocus: true, autocomplete: "email", 
+            class: "mt-2 block w-full px-4 py-3 text-lg rounded-md bg-gray-700 text-white border-gray-600 focus:border-indigo-500 focus:ring-indigo-500" %>
+    </div>
+
+    <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+      <div class="text-sm text-yellow-400">
+        Currently waiting confirmation for: <%= resource.unconfirmed_email %>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= f.label :password, class: "block text-sm font-medium text-gray-300" %>
+      <span class="text-xs text-gray-400">(leave blank if you don't want to change it)</span>
+      <%= f.password_field :password, autocomplete: "new-password", 
+            class: "mt-2 block w-full px-4 py-3 text-lg rounded-md bg-gray-700 text-white border-gray-600 focus:border-indigo-500 focus:ring-indigo-500" %>
+      <% if @minimum_password_length %>
+        <p class="text-xs text-gray-400 mt-1"><%= @minimum_password_length %> characters minimum</p>
+      <% end %>
+    </div>
+
+    <div class="field">
+      <%= f.label :password_confirmation, class: "block text-sm font-medium text-gray-300" %>
+      <%= f.password_field :password_confirmation, autocomplete: "new-password", 
+            class: "mt-2 block w-full px-4 py-3 text-lg rounded-md bg-gray-700 text-white border-gray-600 focus:border-indigo-500 focus:ring-indigo-500" %>
+    </div>
+
+    <div class="field">
+      <%= f.label :current_password, class: "block text-sm font-medium text-gray-300" %>
+      <span class="text-xs text-gray-400">(we need your current password to confirm your changes)</span>
+      <%= f.password_field :current_password, autocomplete: "current-password", 
+            class: "mt-2 block w-full px-4 py-3 text-lg rounded-md bg-gray-700 text-white border-gray-600 focus:border-indigo-500 focus:ring-indigo-500" %>
+    </div>
+
+    <div class="actions">
+      <%= f.submit "Update Profile", 
+            class: "w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" %>
+    </div>
+  <% end %>
+
+  <div class="mt-8 pt-6 border-t border-gray-700">
+    <h3 class="text-lg font-medium text-gray-300">Account Actions</h3>
+    <div class="mt-4">
+      <%= button_to "Delete My Account", registration_path(resource_name), 
+            data: { confirm: "Are you sure? This cannot be undone.", turbo_confirm: "Are you sure? This cannot be undone." }, 
+            method: :delete, 
+            class: "text-red-500 hover:text-red-400 text-sm font-medium" %>
+    </div>
+  </div>
+
+  <div class="mt-4 text-sm text-gray-400">
+    <%= link_to "← Back to dashboard", :back, class: "text-indigo-400 hover:text-indigo-300" %>
+  </div>
+</div>
