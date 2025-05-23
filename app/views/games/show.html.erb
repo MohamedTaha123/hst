@@ -1,43 +1,80 @@
-<div class="container mx-auto px-4 py-8">
+<div class="min-h-screen bg-gray-900 text-white py-8">
   <%= turbo_frame_tag dom_id(@game) do %>
-    <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-lg p-8">
+    <% current_question = @game.questions[@game.current_question - 1] %>
+    <div class="max-w-4xl mx-auto px-4" 
+         data-controller="timer"
+         data-timer-duration-value="20"
+         data-timer-remaining-value="<%= @game.total_time_remaining %>"
+         data-timer-target="form">
+      
+      <%= form_tag answer_game_question_path(@game, current_question, selected_track_id: nil, timeout: true), 
+          method: :post,
+          data: { turbo: true },
+          class: "hidden",
+          id: "timeout-form" do %>
+        <%= hidden_field_tag :remaining_time, @game.total_time_remaining %>
+      <% end %>
+      
+      <!-- Timer Display -->
+      <div class="fixed top-4 right-4 bg-gray-800 rounded-full w-16 h-16 flex items-center justify-center border-2 border-purple-500">
+        <span data-timer-target="countdown" class="text-2xl font-bold text-purple-400"><%= @game.total_time_remaining %></span>
+      </div>
+
       <!-- Game Header -->
-      <div class="mb-8 text-center">
-        <h1 class="text-3xl font-bold text-gray-800 mb-2">Complete the Lyrics</h1>
-        <p class="text-gray-600">Question <%= @game.current_question %> of <%= @game.questions.count %></p>
+      <div class="mb-12 text-center">
+        <h1 class="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent mb-6">Match the Lyrics</h1>
+        <% if @game.questions.any? %>
+          <div class="flex justify-center items-center space-x-3 text-lg">
+            <span class="text-purple-400">Question <%= @game.current_question %></span>
+            <span class="text-gray-500">of</span>
+            <span class="text-gray-300"><%= @game.questions.count %></span>
+          </div>
+        <% end %>
       </div>
 
       <!-- Current Question -->
       <% if current_question = @game.questions[@game.current_question - 1] %>
-        <div class="mb-8">
-          <div class="bg-gray-100 rounded-lg p-6 mb-6">
-            <p class="text-xl text-gray-800 italic text-center">"<%= current_question.lyric_snippet %>"</p>
+        <div class="mb-12">
+          <div class="bg-gray-800 rounded-2xl p-8 mb-8 border border-gray-700 shadow-xl">
+            <p class="text-2xl text-gray-100 italic text-center leading-relaxed">
+              "<%= current_question.lyric_snippet %>"</p>
           </div>
 
-          <!-- Answer Choices -->
-          <div class="space-y-4">
-            <% current_question.choices.each_with_index do |choice, index| %>
-              <%= button_to answer_game_question_path(@game, current_question, answer_index: index),
-                  class: "w-full py-3 px-6 text-left bg-white border-2 border-gray-200 rounded-lg hover:bg-gray-50 transition-colors #{@game.status_game_finished? ? (index == current_question.correct_index ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50') : ''}",
-                  disabled: @game.status_game_finished?,
-                  method: :post,
-                  form: { data: { turbo_frame: dom_id(@game) } } do %>
-                <%= choice %>
+          <!-- Track Selection -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <% current_question.track_choices.each do |track| %>
+              <%= button_to answer_game_question_path(@game, current_question, selected_track_id: track.id),
+                  class: "group relative bg-gray-800 rounded-xl overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl #{@game.status_game_finished? ? (track.id == current_question.user_track_id ? 'ring-2 ring-green-500' : 'ring-2 ring-red-500') : 'hover:ring-2 hover:ring-purple-500'}",
+                  disabled: @game.status_game_finished? do %>
+                <% if track.image_url.present? %>
+                  <div class="aspect-square w-full overflow-hidden">
+                    <%= image_tag track.image_url, 
+                        class: "w-full h-full object-cover group-hover:scale-110 transition-transform duration-500", 
+                        alt: track.name %>
+                  </div>
+                <% end %>
+                <div class="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-gray-900 to-transparent">
+                  <h3 class="font-medium text-white truncate"><%= track.name %></h3>
+                  <p class="text-sm text-gray-400 truncate"><%= track.artist %></p>
+                </div>
               <% end %>
             <% end %>
           </div>
         </div>
 
         <!-- Game Status -->
-        <div class="text-center">
-          <% if @game.status_game_finished? %>
-            <div class="mb-6">
-              <p class="text-2xl font-bold text-gray-800">Game Complete!</p>
-              <p class="text-gray-600">Your Score: <%= @game.game_players.first.answers.where(correct: true).count %> / <%= @game.questions.count %></p>
+        <% if @game.status_game_finished? %>
+          <div class="text-center">
+            <div class="mb-8 bg-gray-800 rounded-2xl p-8 border border-gray-700">
+              <p class="text-3xl font-bold text-purple-400 mb-3">Game Complete!</p>
+              <p class="text-xl text-gray-300">
+                Your Score: <span class="font-bold text-purple-400"><%= @game.game_players.first.answers.where(correct: true).count %></span> / <%= @game.questions.count %>
+              </p>
             </div>
-            <%= link_to 'Play Again', new_game_path, class: 'inline-block px-6 py-3 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700' %>
-          <% end %>
-        </div>
+            <%= link_to 'Play Again', new_game_path, 
+                class: 'inline-block px-8 py-4 bg-gradient-to-r from-purple-500 to-pink-600 text-white rounded-xl font-medium hover:from-purple-600 hover:to-pink-700 transition-all transform hover:scale-105' %>
+          </div>
+        <% end %>
       <% end %>
     </div>
   <% end %>

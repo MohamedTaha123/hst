@@ -1,13 +1,13 @@
 class Answer < ApplicationRecord
   belongs_to :question
   belongs_to :game_player
+  belongs_to :user
 
+  validates :timeout, inclusion: { in: [true, false] }
+  validates :correct, inclusion: { in: [true, false] }, unless: :timeout?
+  validates :selected_index, presence: true, unless: :timeout?
 
-  before_save :check_correctness
-
-  private
-
-  def check_correctness
-    self.correct = selected_index == question.correct_index
+  def timeout?
+    timeout == true
   end
 end

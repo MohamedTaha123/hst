@@ -1,40 +1,44 @@
-<div class="container mx-auto px-4 py-8">
-  <h1 class="text-3xl font-bold text-gray-800 mb-6">Choose Game Mode</h1>
+<div class="min-h-screen bg-gray-900 text-white py-12 px-4">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent mb-8 text-center">
+      Choose Your Game Mode
+    </h1>
 
-  <%= turbo_frame_tag "game_selection" do %>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <!-- Solo Mode -->
-      <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-        <h2 class="text-xl font-semibold text-gray-700 mb-4">Solo Mode</h2>
-        <p class="text-gray-600 mb-4">Practice your music knowledge at your own pace</p>
-        <%= button_to 'Start Solo Game',
-            games_path(mode: :solo_mode),
-            class: 'w-full px-4 py-2 bg-indigo-600 text-white rounded hover:bg-indigo-700',
-            data: { turbo_frame: '_top' },
-            method: :post %>
-      </div>
+    <%= turbo_frame_tag "game_selection" do %>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Solo Mode -->
+        <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-purple-500 transition-all hover:scale-105">
+          <h2 class="text-2xl font-bold text-purple-400 mb-4">Solo Mode</h2>
+          <p class="text-gray-300 mb-6">Practice your music knowledge at your own pace</p>
+          <%= button_to 'Start Solo Game',
+              games_path(game: { mode: :solo_mode }),
+              class: 'w-full px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-600 text-white rounded-xl font-medium hover:from-purple-600 hover:to-pink-700 transition-all',
+              data: { turbo_frame: '_top' },
+              method: :post %>
+        </div>
 
-      <!-- Versus Random -->
-      <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-        <h2 class="text-xl font-semibold text-gray-700 mb-4">Versus Random</h2>
-        <p class="text-gray-600 mb-4">Challenge a random player and test your skills</p>
-        <%= button_to 'Join Random Match',
-            games_path(mode: :versus_random_mode),
-            class: 'w-full px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700',
-            data: { turbo_frame: '_top' },
-            method: :post %>
-      </div>
+        <!-- Versus Random -->
+        <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-blue-500 transition-all hover:scale-105">
+          <h2 class="text-2xl font-bold text-blue-400 mb-4">Versus Random</h2>
+          <p class="text-gray-300 mb-6">Challenge a random player and test your skills</p>
+          <%= button_to 'Join Random Match',
+              games_path(game: {mode: :versus_random_mode }),
+              class: 'w-full px-6 py-3 bg-gradient-to-r from-blue-500 to-cyan-600 text-white rounded-xl font-medium hover:from-blue-600 hover:to-cyan-700 transition-all',
+              data: { turbo_frame: '_top' },
+              method: :post %>
+        </div>
 
-      <!-- Custom Game -->
-      <div class="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow">
-        <h2 class="text-xl font-semibold text-gray-700 mb-4">Custom Game</h2>
-        <p class="text-gray-600 mb-4">Create a custom game and invite your friends</p>
-        <%= button_to 'Create Custom Game',
-            games_path(mode: :versus_custom_mode),
-            class: 'w-full px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700',
-            data: { turbo_frame: '_top' },
-            method: :post %>
+        <!-- Custom Game -->
+        <div class="bg-gray-800 rounded-2xl p-8 border border-gray-700 hover:border-green-500 transition-all hover:scale-105">
+          <h2 class="text-2xl font-bold text-green-400 mb-4">Custom Game</h2>
+          <p class="text-gray-300 mb-6">Create a custom game and invite your friends</p>
+          <%= button_to 'Create Custom Game',
+              games_path(game: {mode: :versus_custom_mode }),
+              class: 'w-full px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white rounded-xl font-medium hover:from-green-600 hover:to-emerald-700 transition-all',
+              data: { turbo_frame: '_top' },
+              method: :post %>
+        </div>
       </div>
-    </div>
-  <% end %>
+    <% end %>
+  </div>
 </div>

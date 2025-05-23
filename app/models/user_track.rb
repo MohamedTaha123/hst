@@ -20,4 +20,20 @@ class UserTrack < ApplicationRecord
     Rails.logger.error "Failed to create track: #{e.message}"
     nil
   end
+
+  def fetch_lyrics
+    return lyrics if lyrics.present?
+    
+    service = GeniusLyricsService.new(
+      artist: artist,
+      title: name,
+      access_token: ENV['GENIUS_ACCESS_TOKEN']
+    )
+    
+    update(lyrics: service.fetch_lyrics)
+    lyrics
+  rescue => e
+    Rails.logger.error "Failed to fetch lyrics: #{e.message}"
+    nil
+  end
 end

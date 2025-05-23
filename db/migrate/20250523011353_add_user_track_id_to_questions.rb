@@ -1,0 +1,5 @@
+class AddUserTrackIdToQuestions < ActiveRecord::Migration[8.0]
+  def change
+    add_reference :questions, :user_track, null: false, foreign_key: true
+  end
+end

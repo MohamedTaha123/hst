@@ -1,0 +1,31 @@
+<div class="min-h-screen bg-gray-900 text-white py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    <h1 class="text-4xl font-bold bg-gradient-to-r from-purple-400 to-pink-600 bg-clip-text text-transparent mb-8">
+      Your Game Statistics
+    </h1>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+      <div class="bg-gray-800 rounded-2xl p-6 border border-purple-500/30 hover:border-purple-500/60 transition-all">
+        <h3 class="text-xl text-gray-400 mb-2">Total Games</h3>
+        <p class="text-4xl font-bold text-purple-400"><%= @total_games %></p>
+      </div>
+      
+      <div class="bg-gray-800 rounded-2xl p-6 border border-green-500/30 hover:border-green-500/60 transition-all">
+        <h3 class="text-xl text-gray-400 mb-2">Correct Answers</h3>
+        <p class="text-4xl font-bold text-green-400"><%= @correct_answers %></p>
+      </div>
+      
+      <div class="bg-gray-800 rounded-2xl p-6 border border-blue-500/30 hover:border-blue-500/60 transition-all">
+        <h3 class="text-xl text-gray-400 mb-2">Average Score</h3>
+        <p class="text-4xl font-bold text-blue-400"><%= number_to_percentage(@average_score, precision: 1) %></p>
+      </div>
+    </div>
+    
+    <div class="bg-gray-800 rounded-2xl p-6 border border-gray-700">
+      <h2 class="text-2xl font-bold text-white mb-6">Recent Games</h2>
+      <div id="games-list">
+        <%= render partial: 'game_stats', collection: @games, as: :game %>
+      </div>
+    </div>
+  </div>
+</div>

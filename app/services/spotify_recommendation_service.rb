@@ -1,77 +1,38 @@
-require 'rest-client'
-require 'json'
+require 'rspotify'
 
 class SpotifyRecommendationService
-  def initialize(track_id:)
-    @track_id = track_id
-    @access_token = fetch_access_token
-    Rails.logger.info("Access Token: #{@access_token}")  # Log the token for debugging
+  def initialize(user)
+    @user = user
   end
-
 
   def fetch_recommendations
-    url = "https://api.spotify.com/v1/recommendations"
-    params = {
-      seed_tracks: @track_id,
-      limit: 3
-    }
-
-    headers = {
-      'Authorization' => "Bearer #{@access_token}",
-      'Content-Type' => 'application/json'
-    }
-
-    Rails.logger.info("Making request with headers: #{headers}")
+    return [] unless @user.spotify_hash.present?
 
     begin
-      response = RestClient.get(url, { params: params, headers: headers })
-      Rails.logger.info("Spotify API Response: #{response.body}")
+      spotify_user = RSpotify::User.new(
+        @user.spotify_hash.is_a?(String) ? JSON.parse(@user.spotify_hash) : @user.spotify_hash
+      )
 
-      recommendations = JSON.parse(response.body)
+      # Get user's top tracks or saved tracks as seed
+      seed_tracks = spotify_user.saved_tracks(limit: 5).map(&:id)
+      return [] if seed_tracks.empty?
 
-      if recommendations['tracks'].empty?
-        Rails.logger.error("No recommendations found for track ID: #{@track_id}")
-        return []
-      end
-
-      recommendations['tracks'].map do |track|
+      recommendations = RSpotify::Recommendations.generate(seed_tracks: seed_tracks)
+      
+      recommendations.tracks.map do |track|
         {
-          name: track['name'],
-          artist: track['artists'].map { |a| a['name'] }.join(', '),
-          album: track['album']['name'],
-          preview_url: track['preview_url'],
-          image: track['album']['images'].first['url'],
-          spotify_url: track['external_urls']['spotify']
+          name: track.name,
+          artists: track.artists.map(&:name).join(', '),
+          preview_url: track.preview_url,
+          spotify_url: track.external_urls['spotify'],
+          album_image: track.album.images.dig(0, 'url'),
+          duration_ms: track.duration_ms,
+          explicit: track.explicit
         }
       end
-    rescue RestClient::ExceptionWithResponse => e
-      Rails.logger.error("Spotify API Error fetching recommendations: #{e.response}")
-      return []
+    rescue StandardError => e
+      Rails.logger.error("Spotify Recommendation Error: #{e.message}")
+      []
     end
-  end
-
-
-
-  private
-
-  def fetch_access_token
-    client_id = ENV['SPOTIFY_CLIENT_ID']
-    client_secret = ENV['SPOTIFY_CLIENT_SECRET']
-    auth_header = Base64.strict_encode64("#{client_id}:#{client_secret}")
-
-    headers = {
-      'Authorization' => "Basic #{auth_header}",
-      'Content-Type' => 'application/x-www-form-urlencoded'
-    }
-
-    response = RestClient.post('https://accounts.spotify.com/api/token',
-                               { grant_type: 'client_credentials' },
-                               headers)
-
-    parsed_response = JSON.parse(response.body)
-    parsed_response['access_token']
-  rescue RestClient::ExceptionWithResponse => e
-    Rails.logger.error("Spotify API Error fetching access token: #{e.response}")
-    raise "Failed to authenticate with Spotify"
   end
 end

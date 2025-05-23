@@ -9,7 +9,13 @@ Rails.application.routes.draw do
         post :answer
       end
     end
+    collection do
+      get :stats, as: 'game_stats'
+    end
   end
+
+
+
 
   # Health check endpoint
   get "up" => "rails/health#show", as: :rails_health_check

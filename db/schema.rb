@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_05_22_155401) do
+ActiveRecord::Schema[8.0].define(version: 2025_05_23_031637) do
   create_table "answers", force: :cascade do |t|
     t.integer "question_id", null: false
     t.integer "game_player_id", null: false
@@ -18,8 +18,11 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_22_155401) do
     t.boolean "correct"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.boolean "timeout"
     t.index ["game_player_id"], name: "index_answers_on_game_player_id"
     t.index ["question_id"], name: "index_answers_on_question_id"
+    t.index ["user_id"], name: "index_answers_on_user_id"
   end
 
   create_table "game_players", force: :cascade do |t|
@@ -38,6 +41,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_22_155401) do
     t.integer "current_question"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "user_id"
   end
 
   create_table "questions", force: :cascade do |t|
@@ -47,7 +51,14 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_22_155401) do
     t.integer "correct_index"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "user_track_id", null: false
     t.index ["game_id"], name: "index_questions_on_game_id"
+    t.index ["user_track_id"], name: "index_questions_on_user_track_id"
+  end
+
+  create_table "questions_user_tracks", id: false, force: :cascade do |t|
+    t.integer "question_id", null: false
+    t.integer "user_track_id", null: false
   end
 
   create_table "user_tracks", force: :cascade do |t|
@@ -68,6 +79,7 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_22_155401) do
     t.integer "track_number"
     t.integer "popularity"
     t.text "available_markets"
+    t.text "lyrics"
     t.index ["user_id"], name: "index_user_tracks_on_user_id"
   end
 
@@ -92,8 +104,10 @@ ActiveRecord::Schema[8.0].define(version: 2025_05_22_155401) do
 
   add_foreign_key "answers", "game_players"
   add_foreign_key "answers", "questions"
+  add_foreign_key "answers", "users"
   add_foreign_key "game_players", "games"
   add_foreign_key "game_players", "users"
   add_foreign_key "questions", "games"
+  add_foreign_key "questions", "user_tracks"
   add_foreign_key "user_tracks", "users"
 end
