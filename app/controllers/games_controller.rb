@@ -34,6 +34,8 @@ class GamesController < ApplicationController
 
 
   def show
+    @game = Game.find(params[:id])
+    @current_question = @game.questions[@game.current_question - 1] if @game.questions.any?
   end
 
   def stats

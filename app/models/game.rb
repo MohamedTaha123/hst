@@ -7,44 +7,40 @@ class Game < ApplicationRecord
   enum :mode, { solo_mode: 0, versus_random_mode: 1, versus_custom_mode: 2 }, prefix: true
   enum :status, { game_waiting: 0, game_in_progress: 1, game_finished: 2 }, prefix: true
   attribute :total_time_remaining, :integer, default: 20
-  
+
   def consume_time(seconds_used)
     update(total_time_remaining: [total_time_remaining - seconds_used, 0].max)
   end
-  
+
   after_create :initialize_game_content
 
   def current_question
     self[:current_question] || 1
   end
 
+
   def create_sample_questions
-    # Get all available user tracks with lyrics
-    tracks_with_lyrics = UserTrack.where.not(lyrics: [nil, '']).order('RANDOM()')
+    tracks_with_lyrics = user.user_tracks.where.not(lyrics: [nil, ''])
+    return if tracks_with_lyrics.count < 3
 
-    Game.transaction do
-      # Create game player first and ensure it's committed
-      if user.present? && game_players.empty?
-        game_players.create!(user: user)
-      end
+    tracks_with_lyrics.shuffle.take(10).each do |correct_track|
+      lyric_snippet = extract_lyric_snippet(correct_track.lyrics)
+      incorrect_tracks = tracks_with_lyrics.where.not(id: correct_track.id).sample(2)
 
-      if tracks_with_lyrics.empty?
-        # Fallback to sample lyrics if no tracks available
-        sample_lyrics = "[Verse] Sample verse line\n[Chorus] Sample chorus line\n[Bridge] Sample bridge line"
-        create_questions_from_lyrics(sample_lyrics)
-      else
-        # Use lyrics from random tracks to create 10 questions
-        tracks_with_lyrics.each do |track|
-          create_questions_from_lyrics(track.lyrics, track)
-          break if questions.count >= 10 # Stop when we have 10 questions
-        end
-      end
+      questions.create!(
+        lyric_snippet: lyric_snippet,
+        choices: [correct_track, *incorrect_tracks].map { |track| track.as_json(only: [:id, :name, :artist, :album, :image_url]) },
+        correct_index: 0,
+        user_track: correct_track,
+      )
     end
-  end
+     # Ensure the current_question index is valid
+     self.update(current_question: 1) if self.current_question.nil? || self.current_question < 1
+    end
 
   def advance_to_next_question
     next_question = current_question + 1
-    
+
     # Always move to next question or finish the game
     if next_question <= questions.count
       update!(current_question: next_question, status: :game_in_progress)
@@ -56,6 +52,15 @@ class Game < ApplicationRecord
 
   private
 
+  def extract_lyric_snippet(lyrics)
+    # Extract random 2-3 lines from anywhere in the lyrics
+    lines = lyrics.split("\n").reject(&:blank?)
+    start_index = rand([0, lines.size - 3].max) # Ensure we don't go out of bounds
+    lines[start_index..(start_index + rand(1..2))].join("\n")
+  end
+
+
+
   def calculate_scores
     game_players.each do |player|
       correct_answers = player.answers.joins(:question).where('questions.correct_index = answers.selected_index').count
@@ -65,10 +70,10 @@ class Game < ApplicationRecord
 
   def create_questions_from_lyrics(lyrics, user_track = nil)
     return if lyrics.blank?
-    
+
     # Split lyrics into sections and clean them
     parts = lyrics.split(/\n\n(?=\[(?:Verse|Bridge)\])/).select do |part|
-      part.match?(/^\[(Verse|Bridge)\]/) && 
+      part.match?(/^\[(Verse|Bridge)\]/) &&
       part.gsub(/^\[.*?\]\n/, '').strip.present?
     end
 
@@ -109,9 +114,5 @@ class Game < ApplicationRecord
     # Create sample questions after game player is created
     create_sample_questions
   end
-
-
-
-
 
 end

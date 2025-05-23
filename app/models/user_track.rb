@@ -2,6 +2,7 @@ class UserTrack < ApplicationRecord
   belongs_to :user
 
   validates :spotify_id, presence: true, uniqueness: { scope: :user_id }
+  after_create :fetch_lyrics
 
   def self.create_from_spotify_track(user, track_data)
     create(
@@ -23,13 +24,13 @@ class UserTrack < ApplicationRecord
 
   def fetch_lyrics
     return lyrics if lyrics.present?
-    
+
     service = GeniusLyricsService.new(
       artist: artist,
       title: name,
       access_token: ENV['GENIUS_ACCESS_TOKEN']
     )
-    
+
     update(lyrics: service.fetch_lyrics)
     lyrics
   rescue => e
