@@ -1,0 +1,16 @@
+<% flash.each do |type, message| %>
+  <div class="flash-message <%= type %> fixed top-4 right-4 z-50 px-6 py-4 rounded-lg shadow-lg transform transition-all duration-300 ease-in-out <%= 'translate-x-full' unless message.present? %>" data-controller="flash" data-flash-target="message">
+    <div class="flex items-center space-x-4">
+      <% if type == 'notice' %>
+        <svg class="w-6 h-6 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+        </svg>
+      <% else %>
+        <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      <% end %>
+      <span class="text-white font-medium"><%= message %></span>
+    </div>
+  </div>
+<% end %>

@@ -1,1 +1,9 @@
 @import "tailwindcss";
+
+.flash-message.notice {
+    @apply bg-indigo-600;
+  }
+
+.flash-message.alert {
+    @apply bg-red-600;
+  }

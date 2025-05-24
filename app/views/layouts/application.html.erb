@@ -25,8 +25,7 @@
 
   <body class="bg-gray-900">
 
-    <p class="notice"><%= notice %></p>
-    <p class="alert"><%= alert %></p>
+    <%= render 'shared/flash_messages' %>
     <%= render 'shared/navbar' %>
     <%= yield %>
   </body>

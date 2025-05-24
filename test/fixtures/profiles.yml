@@ -1,0 +1,19 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  short_description: MyText
+  soundcloud_link: MyString
+  deezer_link: MyString
+  spotify_link: MyString
+  instagram_link: MyString
+  twitter_link: MyString
+
+two:
+  user: two
+  short_description: MyText
+  soundcloud_link: MyString
+  deezer_link: MyString
+  spotify_link: MyString
+  instagram_link: MyString
+  twitter_link: MyString

@@ -1,4 +1,8 @@
 class User < ApplicationRecord
+  has_one :profile, dependent: :destroy
+
+  after_create :create_profile
+
   # Include default devise modules. Others available are:
   # :confirmable, :lockable, :timeoutable, :trackable and :omniauthable
   devise :database_authenticatable, :registerable,
@@ -65,5 +69,7 @@ class User < ApplicationRecord
     FetchSpotifySavedTracksJob.perform_later(id)
   end
 
-
+  def create_profile
+      build_profile.save
+  end
 end

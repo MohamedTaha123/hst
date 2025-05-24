@@ -35,7 +35,13 @@ class GamesController < ApplicationController
 
   def show
     @game = Game.find(params[:id])
-    @current_question = @game.questions[@game.current_question - 1] if @game.questions.any?
+    @game.start_timeout
+
+    if @game.check_timeout
+      redirect_to game_stats_game_path(@game), alert: "Time's up! Game finished."
+    else
+      @current_question = @game.questions[@game.current_question - 1] if @game.questions.any?
+    end
   end
 
   def stats
@@ -48,6 +54,13 @@ class GamesController < ApplicationController
       format.html
       format.json { render json: { stats: @games } }
     end
+  end
+
+  def game_stats
+    @game = Game.find(params[:id])
+    @player = @game.game_players.first
+    @correct_answers = @player.answers.where(correct: true).count
+    @total_questions = @game.questions.count
   end
 
   private
